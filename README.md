@@ -1,4 +1,4 @@
-# KeyHelp Dashboard Layout & Status Restore (`patch.sh`)
+# KeyHelp 26.x Patch (`patch.sh`)
 
 Restores custom `dashboard-layout` files as well as status and history files from KeyHelp panel update backups, and exposes existing status/history files under the KeyHelp 26.3+ `public/` document root with matching ownership.
 
@@ -11,8 +11,8 @@ Starting with KeyHelp 26.3, the panel web document root is located at `/home/key
 
 ## Installation
 
-Download `patch.sh` from the Git release to `/root/patch.sh` and mark it as executable:
+Download `patch.sh` using `wget` to `/root/patch.sh` and mark it as executable:
 
 ```bash
-curl -fsSL "<RELEASE_DOWNLOAD_URL>" -o /root/patch.sh
+wget -O /root/patch.sh "[https://raw.githubusercontent.com/NicoMSH-plugins/Keyhelp-26.x-Patch/main/patch.sh](https://raw.githubusercontent.com/NicoMSH-plugins/Keyhelp-26.x-Patch/main/patch.sh)"
 chmod +x /root/patch.sh
