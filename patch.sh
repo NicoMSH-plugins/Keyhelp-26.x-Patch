@@ -127,18 +127,13 @@ for status_name in f2b_status.txt cpu_status.txt ramdisk_status.txt ramdisk_hist
 done
 fi
 
-if [ -d "$PUBLIC_DIR" ] && [ -d "/etc/apache2/conf-available" ]; then
-    cat <<EOF > /etc/apache2/conf-available/keyhelp-dashboard-layout.conf
-Alias /dashboard-layout $target_dir
-
-<Directory $target_dir>
-    Options -Indexes +FollowSymLinks
-    AllowOverride All
-    Require all granted
-</Directory>
-EOF
-    a2enconf keyhelp-dashboard-layout >/dev/null
-    apache2ctl configtest && systemctl reload apache2
+KH_POOL="/etc/php/8.3/fpm/pool.d/keyhelp.conf"
+if [ -f "$KH_POOL" ] && grep -q "php_admin_value\[open_basedir\]" "$KH_POOL"; then
+    if ! grep -qE "php_admin_value\[open_basedir\][[:space:]]*=[[:space:]]*[^;]*(^|:)/usr/bin/(:|;|$)" "$KH_POOL"; then
+        sed -i 's|^\([[:space:]]*php_admin_value\[open_basedir\][[:space:]]*=[[:space:]]*\)|\1/usr/bin/:|' "$KH_POOL"
+        systemctl reload php8.3-fpm
+        echo "open_basedir in $KH_POOL um /usr/bin/ erweitert und php8.3-fpm neu geladen."
+    fi
 fi
 
 echo "1:1 wiederhergestellt: $target_dir (aus $selected_tar)"
